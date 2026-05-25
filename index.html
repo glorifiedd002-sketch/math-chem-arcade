@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Review Arena Pro</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 10px;
+      background: #090d16;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+    .app-container { width: 100%; max-width: 420px; padding-bottom: 40px; }
+    .brand-tag { text-align: center; color: #ef4444; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: bold; margin-top: 15px; }
+    h1 { text-align: center; font-size: 32px; margin: 5px 0; font-weight: 800; letter-spacing: -0.5px; }
+    .subtitle { text-align: center; color: #94a3b8; font-size: 14px; margin-bottom: 25px; }
+    
+    .card { background: #151f32; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 20px; padding: 20px; margin-bottom: 20px; }
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; color: #38bdf8; }
+    
+    /* Menu Grid Selection */
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .mode-card { background: #1e293b; border: 2px solid transparent; border-radius: 16px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .mode-card.active { border-color: #ef4444; background: #292524; box-shadow: 0 0 15px rgba(239, 68, 68, 0.2); }
+    .mode-icon { font-size: 28px; margin-bottom: 8px; }
+    .mode-name { font-size: 13px; font-weight: bold; }
+
+    /* Pill Selection Options */
+    .pill-btn { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 12px; margin-bottom: 8px; text-align: left; cursor: pointer; font-size: 13px; }
+    .pill-btn.active { background: #ef4444; color: white; border: none; font-weight: bold; }
+    .pill-desc { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .pill-btn.active .pill-desc { color: #fecaca; }
+
+    /* Layout Toggle Button Grid (ABCD vs Identification) */
+    .format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
+    .format-btn { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; font-weight: bold; font-size: 13px; }
+    .format-btn.active { background: #2dd4bf; color: #0f172a; border: none; box-shadow: 0 0 10px rgba(45, 212, 191, 0.3); }
+
+    /* Action Buttons */
+    .launch-btn { width: 100%; background: #ef4444; color: white; border: none; padding: 16px; border-radius: 25px; font-size: 16px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+    .launch-btn:active { background: #dc2626; }
+    .back-btn { background: #334155; color: white; border: none; padding: 6px 12px; border-radius: 12px; font-size: 11px; font-weight: bold; cursor: pointer; margin-bottom: 15px; }
+
+    /* Gameplay Layouts */
+    #game-screen { display: none; }
+    .arena-header { display: flex; justify-content: space-between; font-size: 13px; color: #94a3b8; margin-bottom: 20px; font-weight: bold; }
+    .display-box { background: #1e293b; border-radius: 15px; padding: 35px 15px; text-align: center; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    .question-text { font-size: 38px; font-weight: 800; color: #f8fafc; }
+    
+    .game-input { width: 100%; background: #0f172a; border: 1px solid #334155; color: white; padding: 14px; font-size: 18px; border-radius: 12px; box-sizing: border-box; text-align: center; margin-bottom: 15px; }
+    .game-input:focus { outline: none; border-color: #ef4444; }
+
+    /* ABCD Multiple Choice Button Grid Layout */
+    .abcd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
+    .abcd-btn { background: #262626; border: 1px solid #404040; border-radius: 14px; padding: 18px 10px; color: white; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; transition: all 0.1s; }
+    .abcd-btn:active { background: #404040; transform: scale(0.97); }
+
+    /* Grid Popper Layout Framework */
+    .popper-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .pop-btn { background: #38bdf8; color: #0f172a; font-size: 20px; font-weight: 800; border: none; padding: 20px 0; border-radius: 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <div id="hub-screen">
+      <div class="brand-tag">Hulagpos All-In-One Arena</div>
+      <h1>Review Arcade</h1>
+      <div class="subtitle">Select your battle arena panel below</div>
+
+      <div class="section-title">1. Choose Your Game Mode</div>
+      <div class="menu-grid">
+        <div class="mode-card active" id="card-integers" onclick="switchGameMode('integers')">
+          <div class="mode-icon">±</div>
+          <div class="mode-name">Positive-Negative</div>
+        </div>
+        <div class="mode-card" id="card-exponents" onclick="switchGameMode('exponents')">
+          <div class="mode-icon">x²</div>
+          <div class="mode-name">Exponents War</div>
+        </div>
+        <div class="mode-card" id="card-popper" onclick="switchGameMode('popper')">
+          <div class="mode-icon">🎯</div>
+          <div class="mode-name">Grid Popper</div>
+        </div>
+        <div class="mode-card" id="card-periodic" onclick="switchGameMode('periodic')">
+          <div class="mode-icon">🧪</div>
+          <div class="mode-name">Periodic Magic</div>
+        </div>
+      </div>
+
+      <div class="section-title">2. Choose Answer Format</div>
+      <div class="format-grid">
+        <div class="format-btn active" id="fmt-abcd" onclick="setAnswerFormat('abcd')">🔠 ABCD Choice</div>
+        <div class="format-btn" id="fmt-ident" onclick="setAnswerFormat('ident')">✏️ Identification</div>
+      </div>
+
+      <div class="section-title">3. Configure Battle Rules</div>
+      <div class="card" id="settings-panel">
+        <div id="opts-integers">
+          <div class="pill-btn active" id="int-d1" onclick="setIntDigits(1)">1 Digit Operations <div class="pill-desc">Numbers ranging from 1 to 9</div></div>
+          <div class="pill-btn" id="int-d2" onclick="setIntDigits(2)">2 Digit Operations <div class="pill-desc">Numbers ranging from 10 to 99</div></div>
+        </div>
+        
+        <div id="opts-periodic" style="display:none;">
+          <div class="pill-btn active" id="chem-m1" onclick="setChemMode(1)">Identify Element Name <div class="pill-desc">Symbol flashes, write full name.</div></div>
+          <div class="pill-btn" id="chem-m2" onclick="setChemMode(2)">Identify Symbol <div class="pill-desc">Name flashes, write symbol.</div></div>
+        </div>
+
+        <div id="opts-generic" style="display:none;">
+          <p style="font-size:12px; color:#94a3b8; margin:0;">Standard arena battle configuration applies automatically to this specialized module.</p>
+        </div>
+      </div>
+
+      <button class="launch-btn" onclick="launchArenaGame()">Enter Battle Arena</button>
+    </div>
+
+    <div id="game-screen">
+      <button class="back-btn" onclick="exitToHub()">⬅ Exit to Hub</button>
+      
+      <div class="arena-header">
+        <span id="arena-title-label">GAME MODE ACTIVE</span>
+        <span id="arena-score-label" style="color:#ef4444;">SCORE: 0</span>
+      </div>
+
+      <div class="display-box">
+        <div class="question-text" id="arena-question">---</div>
+        <div style="font-size:12px; color:#94a3b8; margin-top:10px;" id="arena-hint">Prepare yourself...</div>
+      </div>
+
+      <div id="abcd-interface-box" style="display:none;">
+        <div class="abcd-grid">
+          <button class="abcd-btn" id="btn-opt0" onclick="handleChoiceSubmission(0)">A) --</button>
+          <button class="abcd-btn" id="btn-opt1" onclick="handleChoiceSubmission(1)">B) --</button>
+          <button class="abcd-btn" id="btn-opt2" onclick="handleChoiceSubmission(2)">C) --</button>
+          <button class="abcd-btn" id="btn-opt3" onclick="handleChoiceSubmission(3)">D) --</button>
+        </div>
+      </div>
+
+      <div id="ident-interface-box" style="display:none;">
+        <input type="text" class="game-input" id="arena-user-input" placeholder="Type your answer here..." autofocus>
+        <button class="launch-btn" onclick="handleIdentSubmission()">Fire Shot 💥</button>
+      </div>
+
+      <div id="grid-interface-box" style="display:none;">
+        <div class="popper-grid" id="popper-button-container"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentGameMode = 'integers';
+    let currentAnswerFormat = 'abcd'; // Tracks 'abcd' or 'ident'
+    let integerDigitsSetting = 1;
+    let chemistryModeSetting = 1;
+    
+    let currentScore = 0;
+    let currentTargetAnswer = null;
+    let activeChoicesPool = [];
+
+    const elementsList = [
+      { name: "Hydrogen", sym: "H" }, { name: "Helium", sym: "He" },
+      { name: "Lithium", sym: "Li" }, { name: "Carbon", sym: "C" },
+      { name: "Oxygen", sym: "O" }, { name: "Fluorine", sym: "F" },
+      { name: "Neon", sym: "Ne" }, { name: "Sodium", sym: "Na" },
+      { name: "Calcium", sym: "Ca" }, { name: "Iron", sym: "Fe" }
+    ];
+
+    function switchGameMode(mode) {
+      currentGameMode = mode;
+      document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('card-' + mode).classList.add('active');
+
+      document.getElementById('opts-integers').style.display = (mode === 'integers') ? 'block' : 'none';
+      document.getElementById('opts-periodic').style.display = (mode === 'periodic') ? 'block' : 'none';
+      document.getElementById('opts-generic').style.display = (mode !== 'integers' && mode !== 'periodic') ? 'block' : 'none';
+    }
+
+    function setAnswerFormat(format) {
+      currentAnswerFormat = format;
+      document.getElementById('fmt-abcd').classList.toggle('active', format === 'abcd');
+      document.getElementById('fmt-ident').classList.toggle('active', format === 'ident');
+    }
+
+    function setIntDigits(d) {
+      integerDigitsSetting = d;
+      document.getElementById('int-d1').classList.toggle('active', d === 1);
+      document.getElementById('int-d2').classList.toggle('active', d === 2);
+    }
+
+    function setChemMode(m) {
+      chemistryModeSetting = m;
+      document.getElementById('chem-m1').classList.toggle('active', m === 1);
+      document.getElementById('chem-m2').classList.toggle('active', m === 2);
+    }
+
+    function generateNextProblem() {
+      const qText = document.getElementById('arena-question');
+      const hText = document.getElementById('arena-hint');
+      
+      // Control Master View Ports Interface Layouts
+      if (currentGameMode === 'popper') {
+        document.getElementById('abcd-interface-box').style.display = 'none';
+        document.getElementById('ident-interface-box').style.display = 'none';
+        document.getElementById('grid-interface-box').style.display = 'block';
+      } else {
+        document.getElementById('grid-interface-box').style.display = 'none';
+        document.getElementById('abcd-interface-box').style.display = (currentAnswerFormat === 'abcd') ? 'block' : 'none';
+        document.getElementById('ident-interface-box').style.display = (currentAnswerFormat === 'ident') ? 'block' : 'none';
+      }
+
+      // Generate Data Core Math / Chemistry Questions
+      if (currentGameMode === 'integers') {
+        let max = integerDigitsSetting === 1 ? 9 : 99;
+        let min = integerDigitsSetting === 1 ? 1 : 10;
+        let n1 = Math.floor(Math.random() * (max - min + 1)) + min;
+        let n2 = Math.floor(Math.random() * (max - min + 1)) + min;
+        if (Math.random() > 0.5) n2 = -n2;
+        let isAdd = Math.random() > 0.5;
+        
+        currentTargetAnswer = isAdd ? (n1 + n2) : (n1 - n2);
+        qText.innerText = isAdd ? `${n1} + (${n2})` : `${n1} - (${n2})`;
+        hText.innerText = "Solve the positive/negative signs.";
+
+        // Build dynamic wrong answers for ABCD pool
+        activeChoicesPool = [currentTargetAnswer, currentTargetAnswer + 2, currentTargetAnswer - 3, currentTargetAnswer * -1 + 1];
+
+      } else if (currentGameMode === 'exponents') {
+        let base = Math.floor(Math.random() * 5) + 2; 
+        let pwr = Math.floor(Math.random() * 2) + 2;  
+        currentTargetAnswer = Math.pow(base, pwr);
+        qText.innerText = `${base}^${pwr}`;
+        hText.innerText = `What is ${base} to the power of ${pwr}?`;
+
+        activeChoicesPool = [currentTargetAnswer, currentTargetAnswer + 4, Math.pow(base, pwr+1), base * pwr];
+
+      } else if (currentGameMode === 'periodic') {
+        let el = elementsList[Math.floor(Math.random() * elementsList.length)];
+        if (chemistryModeSetting === 1) {
+          qText.innerText = el.sym;
+          hText.innerText = "What is the full name of this element?";
+          currentTargetAnswer = el.name;
+          
+          activeChoicesPool = [currentTargetAnswer, "Hydrogen", "Helium", "Oxygen"].filter((v, i, a) => a.indexOf(v) === i);
+          while(activeChoicesPool.length < 4) activeChoicesPool.push("Lithium");
+        } else {
+          qText.innerText = el.name;
+          hText.innerText = "What is its shorthand scientific symbol?";
+          currentTargetAnswer = el.sym;
+          
+          activeChoicesPool = [currentTargetAnswer, "H", "O", "He", "Na"].slice(0,4);
+        }
+
+      } else if (currentGameMode === 'popper') {
+        let fact1 = Math.floor(Math.random() * 8) + 2;
+        let fact2 = Math.floor(Math.random() * 9) + 1;
+        currentTargetAnswer = fact1 * fact2;
+        qText.innerText = `${fact1} × ${fact2} = ?`;
+        hText.innerText = "Pop the correct value button directly below!";
+
+        let answersPool = [currentTargetAnswer];
+        while(answersPool.length < 6) {
+          let dummy = (Math.floor(Math.random() * 8) + 2) * (Math.floor(Math.random() * 9) + 1);
+          if (!answersPool.includes(dummy)) answersPool.push(dummy);
+        }
+        answersPool.sort(() => Math.random() - 0.5);
+
+        const container = document.getElementById('popper-button-container');
+        container.innerHTML = '';
+        answersPool.forEach(val => {
+          container.innerHTML += `<button class="pop-btn" onclick="handleGridPopValue(${val})">${val}</button>`;
+        });
+        return; // Don't build ABCD buttons for Grid Popper
+      }
+
+      // If format mode is ABCD, shuffle options pool onto buttons
+      if (currentAnswerFormat === 'abcd' && currentGameMode !== 'popper') {
+        // Remove duplicates and shuffle
+        activeChoicesPool = [...new Set(activeChoicesPool)].sort(() => Math.random() - 0.5);
+        // Ensure exactly 4 choices
+        while(activeChoicesPool.length < 4) activeChoicesPool.push("Extra Item");
+        
+        const labels = ["A) ", "B) ", "C) ", "D) "];
+        for (let i = 0; i < 4; i++) {
+          document.getElementById(`btn-opt${i}`).innerText = labels[i] + activeChoicesPool[i];
+        }
+      }
+    }
+
+    function launchArenaGame() {
+      currentScore = 0;
+      document.getElementById('arena-score-label').innerText = "SCORE: 0";
+      document.getElementById('arena-title-label').innerText = "MODE: " + currentGameMode.toUpperCase();
+      
+      document.getElementById('hub-screen').style.display = 'none';
+      document.getElementById('game-screen').style.display = 'block';
+      generateNextProblem();
+    }
+
+    function handleChoiceSubmission(selectedIndex) {
+      let selectedAnswer = activeChoicesPool[selectedIndex];
+      
+      if (String(selectedAnswer).toLowerCase() === String(currentTargetAnswer).toLowerCase()) {
+        currentScore += 10;
+        alert("💥 Clean Hit! +10 Points");
+      } else {
+        alert(`❌ Target Missed! Correct solution was: ${currentTargetAnswer}`);
+      }
+      document.getElementById('arena-score-label').innerText = "SCORE: " + currentScore;
+      generateNextProblem();
+    }
+
+    function handleIdentSubmission() {
+      const inputEl = document.getElementById('arena-user-input');
+      let playerAns = inputEl.value.trim();
+      
+      if (playerAns.toLowerCase() === String(currentTargetAnswer).toLowerCase()) {
+        currentScore += 10;
+        alert("💥 Clean Hit! +10 Points");
+      } else {
+        alert(`❌ Target Missed! Correct solution was: ${currentTargetAnswer}`);
+      }
+      
+      inputEl.value = '';
+      document.getElementById('arena-score-label').innerText = "SCORE: " + currentScore;
+      generateNextProblem();
+    }
+
+    function handleGridPopValue(selectedVal) {
+      if (selectedVal === currentTargetAnswer) {
+        currentScore += 10;
+        alert("🎯 POPPED! Excellent Reflexes! +10 Points");
+      } else {
+        alert(`❌ Ouch! Wrong balloon burst. Answer was ${currentTargetAnswer}`);
+      }
+      document.getElementById('arena-score-label').innerText = "SCORE: " + currentScore;
+      generateNextProblem();
+    }
+
+    function exitToHub() {
+      document.getElementById('hub-screen').style.display = 'block';
+      document.getElementById('game-screen').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
